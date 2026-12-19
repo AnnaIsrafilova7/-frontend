@@ -48,9 +48,9 @@ export default function AdminDestinations() {
 
   return (
     <div>
-      <h1 className="font-serif text-3xl font-semibold">Destinations</h1>
+      <h1 className="text-3xl font-semibold">Destinations</h1>
 
-      <form onSubmit={submit} className="mt-6 grid gap-3 rounded-2xl bg-white p-5 shadow-md sm:grid-cols-2">
+      <form onSubmit={submit} className="mt-6 grid gap-3 rounded-2xl bg-surface p-5 border border-line sm:grid-cols-2">
         <h2 className="font-semibold sm:col-span-2">{editId ? "Yeri redaktə et" : "Yeni yer əlavə et"}</h2>
         <input className={inputClass} placeholder="Ad" required value={form.name}
           onChange={(e) => setForm({ ...form, name: e.target.value })} />
@@ -60,11 +60,11 @@ export default function AdminDestinations() {
           value={form.image} onChange={(e) => setForm({ ...form, image: e.target.value })} />
         <textarea className={`${inputClass} sm:col-span-2`} rows={3} placeholder="Qısa təsvir" value={form.description}
           onChange={(e) => setForm({ ...form, description: e.target.value })} />
-        {error && <p className="text-sm text-red-600 sm:col-span-2">{error}</p>}
+        {error && <p className="text-sm text-red-400 sm:col-span-2">{error}</p>}
         <div className="flex gap-2 sm:col-span-2">
           <button className={btnPrimary} disabled={adding || updating}>{editId ? "Yadda saxla" : "Əlavə et"}</button>
           {editId && (
-            <button type="button" className="rounded-full border border-forest/30 px-5 py-2 text-sm"
+            <button type="button" className="rounded-full border border-line px-5 py-2 text-sm"
               onClick={() => { setEditId(null); setForm(empty); }}>
               Ləğv et
             </button>
@@ -72,20 +72,20 @@ export default function AdminDestinations() {
         </div>
       </form>
 
-      <div className="mt-6 overflow-x-auto rounded-2xl bg-white shadow-md">
+      <div className="mt-6 overflow-x-auto rounded-2xl bg-surface border border-line">
         <table className="w-full text-left text-sm">
-          <thead className="border-b border-forest/10 text-forest/70">
+          <thead className="border-b border-line text-muted">
             <tr><th className="p-3">Şəkil</th><th className="p-3">Ad</th><th className="p-3">Yer</th><th className="p-3" /></tr>
           </thead>
           <tbody>
             {isLoading && <tr><td className="p-3" colSpan={4}>Yüklənir...</td></tr>}
             {data.map((d) => (
-              <tr key={d.id} className="border-b border-forest/5">
-                <td className="p-3"><img src={d.image} alt={d.name} className="h-12 w-16 rounded bg-sand/40 object-cover" /></td>
+              <tr key={d.id} className="border-b border-line">
+                <td className="p-3"><img src={d.image} alt={d.name} className="h-12 w-16 rounded bg-surface-2 object-cover" /></td>
                 <td className="p-3 font-medium">{d.name}</td>
                 <td className="p-3">{d.location}</td>
                 <td className="flex gap-2 p-3">
-                  <button onClick={() => startEdit(d)} className="rounded-full border border-forest/30 px-3 py-1 text-xs">Redaktə</button>
+                  <button onClick={() => startEdit(d)} className="rounded-full border border-line px-3 py-1 text-xs">Redaktə</button>
                   <button onClick={() => handleDelete(d.id)} className={btnDanger}>Sil</button>
                 </td>
               </tr>

@@ -22,17 +22,17 @@ export default function Contact() {
   };
 
   return (
-    <div className="mx-auto max-w-xl px-4 py-12 sm:px-6">
-      <h1 className="font-serif text-4xl font-semibold">{t("contact.title")}</h1>
-      <p className="mt-2 text-forest/70">{t("contact.subtitle")}</p>
-      <form onSubmit={submit} className="mt-8 space-y-4">
+    <div className="mx-auto max-w-xl px-4 py-14 sm:px-6">
+      <h1 className="text-4xl font-semibold tracking-tight">{t("contact.title")}</h1>
+      <p className="mt-2 text-muted">{t("contact.subtitle")}</p>
+      <form onSubmit={submit} className="mt-8 space-y-4 rounded-2xl border border-line bg-surface p-6 sm:p-8">
         <input className={inputClass} placeholder={t("contact.name")} required value={form.name}
           onChange={(e) => setForm({ ...form, name: e.target.value })} />
         <input className={inputClass} type="email" placeholder={t("contact.email")} required value={form.email}
           onChange={(e) => setForm({ ...form, email: e.target.value })} />
         <textarea className={inputClass} rows={5} placeholder={t("contact.message")} required value={form.message}
           onChange={(e) => setForm({ ...form, message: e.target.value })} />
-        {status && <p className={`text-sm ${status.ok ? "text-green-700" : "text-red-600"}`}>{status.text}</p>}
+        {status && <p className={`text-sm ${status.ok ? "text-accent" : "text-red-400"}`}>{status.text}</p>}
         <button className={btnPrimary} disabled={isLoading}>
           {isLoading ? t("contact.sending") : t("contact.send")}
         </button>

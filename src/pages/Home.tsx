@@ -1,18 +1,20 @@
 import Hero from "@/components/home/Hero";
-import AboutSection from "@/components/home/AboutSection";
+import WhySheki from "@/components/home/WhySheki";
 import PopularDestinations from "@/components/home/PopularDestinations";
+import AboutSection from "@/components/home/AboutSection";
 import GallerySection from "@/components/home/GallerySection";
+import CtaBanner from "@/components/home/CtaBanner";
 
 export default function Home() {
   return (
     <>
       <Hero />
-      <div className="mx-auto max-w-7xl space-y-14 px-4 py-12 sm:px-6">
-        <div className="grid gap-10 lg:grid-cols-[1fr_2fr]">
-          <AboutSection />
-          <PopularDestinations />
-        </div>
+      <div className="mx-auto max-w-7xl space-y-24 px-4 py-20 sm:px-6">
+        <WhySheki />
+        <PopularDestinations />
+        <AboutSection />
         <GallerySection />
+        <CtaBanner />
       </div>
     </>
   );

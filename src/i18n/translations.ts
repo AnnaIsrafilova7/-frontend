@@ -82,7 +82,36 @@ const en = {
   "register.error": "Could not register. Unable to reach the server.",
 
   "notfound.text": "This page was not found.",
-  "notfound.home": "Home page",
+    "notfound.home": "Home page",
+
+  "hero.tag": "Discover Azerbaijan",
+  "stats.places": "Places to visit",
+  "stats.unesco": "UNESCO World Heritage",
+  "stats.baku": "from Baku",
+
+  "why.label": "WHY SHEKI",
+  "why.title": "What you will find in Sheki",
+  "why.sub": "A small city in the foothills of the Greater Caucasus, easy to explore on foot in a few days.",
+  "why.c1.title": "History",
+  "why.c1.text": "The Khan's Palace, caravanserais and old churches in one historic centre.",
+  "why.c2.title": "Crafts",
+  "why.c2.text": "Shebeke windows, kalagayi silk scarves and local silk work.",
+  "why.c3.title": "Nature",
+  "why.c3.text": "Forested mountains of the Greater Caucasus right behind the city.",
+  "why.c4.title": "Food",
+  "why.c4.text": "Sheki piti and Sheki halva are the dishes to try first.",
+
+  "pop.label": "PLACES",
+  "gal.label": "PHOTOS",
+
+  "about.l1": "Historic centre listed by UNESCO",
+  "about.l2": "Khan's Palace with shebeke windows and murals",
+  "about.l3": "Old caravanserais used by Silk Road merchants",
+  "about.l4": "Mountains and forest minutes from the city",
+
+  "cta.title": "Planning a trip to Sheki?",
+  "cta.text": "Create an account to save the places you like.",
+  "cta.button": "Create account",
 };
 
 export type TKey = keyof typeof en;
@@ -169,7 +198,36 @@ const az: Record<TKey, string> = {
   "register.error": "Qeydiyyat alınmadı. Serverə qoşulmaq mümkün olmadı.",
 
   "notfound.text": "Bu səhifə tapılmadı.",
-  "notfound.home": "Ana səhifə",
+    "notfound.home": "Ana səhifə",
+
+  "hero.tag": "Azərbaycanı kəşf et",
+  "stats.places": "Gəzməli məkan",
+  "stats.unesco": "UNESCO Dünya İrsi",
+  "stats.baku": "Bakıdan",
+
+  "why.label": "NİYƏ ŞƏKİ",
+  "why.title": "Şəkidə nələr var",
+  "why.sub": "Böyük Qafqazın ətəyində kiçik şəhər, bir neçə günə piyada gəzmək olar.",
+  "why.c1.title": "Tarix",
+  "why.c1.text": "Xan sarayı, karvansaraylar və qədim kilsələr bir tarixi mərkəzdə.",
+  "why.c2.title": "Sənətkarlıq",
+  "why.c2.text": "Şəbəkə pəncərələr, kəlağayı və yerli ipək məmulatı.",
+  "why.c3.title": "Təbiət",
+  "why.c3.text": "Şəhərin arxasında Böyük Qafqazın meşəli dağları.",
+  "why.c4.title": "Mətbəx",
+  "why.c4.text": "Şəki piti və Şəki halvası ilk dadılası yeməklərdir.",
+
+  "pop.label": "MƏKANLAR",
+  "gal.label": "FOTOLAR",
+
+  "about.l1": "UNESCO siyahısındakı tarixi mərkəz",
+  "about.l2": "Şəbəkə pəncərələri və divar rəsmləri ilə Xan sarayı",
+  "about.l3": "İpək Yolu tacirlərinin istifadə etdiyi qədim karvansaraylar",
+  "about.l4": "Şəhərdən dəqiqələr aralıda dağ və meşə",
+
+  "cta.title": "Şəkiyə səfər planlaşdırırsınız?",
+  "cta.text": "Bəyəndiyiniz məkanları saxlamaq üçün hesab yaradın.",
+  "cta.button": "Hesab yarat",
 };
 
 export const translations: Record<Lang, Record<TKey, string>> = { en, az };

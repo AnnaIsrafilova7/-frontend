@@ -10,10 +10,15 @@ export function getErrorMessage(e: unknown, fallback = "Xəta baş verdi"): stri
 }
 
 export const inputClass =
-  "w-full rounded-lg border border-forest/20 bg-white px-3 py-2 text-sm text-forest outline-none focus:border-forest";
+  "w-full rounded-lg border border-line bg-surface-2 px-3 py-2.5 text-sm text-ink outline-none placeholder:text-muted focus:border-accent";
 
 export const btnPrimary =
-  "rounded-full bg-forest px-5 py-2 text-sm font-medium text-white transition hover:bg-forest-dark disabled:opacity-60";
+  "inline-flex items-center justify-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-onaccent transition hover:bg-accent-dark disabled:opacity-60";
+
+export const btnGhost =
+  "inline-flex items-center justify-center gap-2 rounded-full border border-white/25 px-5 py-2.5 text-sm font-medium text-ink transition hover:bg-white/10";
 
 export const btnDanger =
-  "rounded-full border border-red-300 px-3 py-1 text-xs text-red-700 transition hover:bg-red-50";
+  "rounded-full border border-red-400/40 px-3 py-1 text-xs text-red-300 transition hover:bg-red-500/10";
+
+export const cardClass = "rounded-2xl border border-line bg-surface";

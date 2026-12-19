@@ -7,16 +7,16 @@ export default function AdminMessages() {
 
   return (
     <div>
-      <h1 className="font-serif text-3xl font-semibold">Messages</h1>
+      <h1 className="text-3xl font-semibold">Messages</h1>
       {isLoading && <p className="mt-6 text-sm">Yüklənir...</p>}
-      {!isLoading && data.length === 0 && <p className="mt-6 text-sm text-forest/70">Mesaj yoxdur.</p>}
+      {!isLoading && data.length === 0 && <p className="mt-6 text-sm text-muted">Mesaj yoxdur.</p>}
       <div className="mt-6 space-y-3">
         {data.map((m) => (
-          <div key={m.id} className="rounded-2xl bg-white p-5 shadow-md">
+          <div key={m.id} className="rounded-2xl bg-surface p-5 border border-line">
             <div className="flex items-start justify-between gap-4">
               <div>
                 <p className="font-semibold">{m.name}</p>
-                <p className="text-xs text-forest/60">{m.email}</p>
+                <p className="text-xs text-muted">{m.email}</p>
               </div>
               <button onClick={() => remove(m.id)} className={btnDanger}>Sil</button>
             </div>

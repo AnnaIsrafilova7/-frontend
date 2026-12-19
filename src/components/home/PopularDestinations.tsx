@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 import DestinationCard from "@/components/DestinationCard";
 import { useGetDestinationsQuery } from "@/api/destinationsApi";
 import { useFavorites } from "@/hooks/useFavorites";
@@ -12,17 +13,22 @@ export default function PopularDestinations() {
   const list = (data ?? (isError ? fallbackDestinations : [])).slice(0, 4);
 
   return (
-    <div>
-      <div className="mb-4 flex items-baseline justify-between">
-        <h2 className="font-serif text-2xl font-semibold sm:text-3xl">{t("pop.title")}</h2>
-        <Link to="/destinations" className="text-sm font-medium">{t("pop.viewAll")}</Link>
+    <section>
+      <div className="mb-8 flex items-end justify-between gap-4">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-widest text-accent">{t("pop.label")}</p>
+          <h2 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">{t("pop.title")}</h2>
+        </div>
+        <Link to="/destinations" className="flex items-center gap-1 text-sm font-medium text-accent hover:underline">
+          {t("pop.viewAll")} <ArrowRight size={16} />
+        </Link>
       </div>
-      {isLoading && <p className="text-sm text-forest/60">{t("common.loading")}</p>}
+      {isLoading && <p className="text-sm text-muted">{t("common.loading")}</p>}
       <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
         {list.map((d) => (
           <DestinationCard key={d.id} {...d} liked={isLiked(d.id)} onToggle={() => toggle(d.id)} />
         ))}
       </div>
-    </div>
+    </section>
   );
 }

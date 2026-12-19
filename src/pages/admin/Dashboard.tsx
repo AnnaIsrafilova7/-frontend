@@ -20,13 +20,13 @@ export default function Dashboard() {
 
   return (
     <div>
-      <h1 className="font-serif text-3xl font-semibold">Dashboard</h1>
-      <p className="mt-1 text-sm text-forest/70">Xoş gəldin, {user?.name}.</p>
+      <h1 className="text-3xl font-semibold">Dashboard</h1>
+      <p className="mt-1 text-sm text-muted">Xoş gəldin, {user?.name}.</p>
       <div className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
         {stats.map((s) => (
-          <div key={s.label} className="rounded-2xl bg-white p-5 shadow-md">
-            <p className="text-sm text-forest/70">{s.label}</p>
-            <p className="mt-2 font-serif text-4xl font-semibold">{s.value ?? "-"}</p>
+          <div key={s.label} className="rounded-2xl bg-surface p-5 border border-line">
+            <p className="text-sm text-muted">{s.label}</p>
+            <p className="mt-2 text-4xl font-semibold">{s.value ?? "-"}</p>
           </div>
         ))}
       </div>

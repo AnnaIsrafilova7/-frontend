@@ -10,12 +10,12 @@ export default function Favorites() {
   const t = useT();
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
-      <h1 className="font-serif text-4xl font-semibold">{t("fav.title")}</h1>
-      {isLoading && <p className="mt-6 text-sm text-forest/60">{t("common.loading")}</p>}
+    <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
+      <h1 className="text-4xl font-semibold tracking-tight">{t("fav.title")}</h1>
+      {isLoading && <p className="mt-6 text-sm text-muted">{t("common.loading")}</p>}
       {!isLoading && data.length === 0 && (
-        <p className="mt-6 text-forest/70">
-          {t("fav.empty")} <Link to="/destinations" className="font-semibold underline">{t("fav.browse")}</Link>
+        <p className="mt-6 text-muted">
+          {t("fav.empty")} <Link to="/destinations" className="font-semibold text-accent hover:underline">{t("fav.browse")}</Link>
         </p>
       )}
       <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">

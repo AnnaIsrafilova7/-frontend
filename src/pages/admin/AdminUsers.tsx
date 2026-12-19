@@ -32,17 +32,17 @@ export default function AdminUsers() {
 
   return (
     <div>
-      <h1 className="font-serif text-3xl font-semibold">Users</h1>
-      {error && <p className="mt-2 text-sm text-red-600">{error}</p>}
-      <div className="mt-6 overflow-x-auto rounded-2xl bg-white shadow-md">
+      <h1 className="text-3xl font-semibold">Users</h1>
+      {error && <p className="mt-2 text-sm text-red-400">{error}</p>}
+      <div className="mt-6 overflow-x-auto rounded-2xl bg-surface border border-line">
         <table className="w-full text-left text-sm">
-          <thead className="border-b border-forest/10 text-forest/70">
+          <thead className="border-b border-line text-muted">
             <tr><th className="p-3">Ad</th><th className="p-3">Email</th><th className="p-3">Rol</th><th className="p-3" /></tr>
           </thead>
           <tbody>
             {isLoading && <tr><td className="p-3" colSpan={4}>Yüklənir...</td></tr>}
             {data.map((u) => (
-              <tr key={u.id} className="border-b border-forest/5">
+              <tr key={u.id} className="border-b border-line">
                 <td className="p-3 font-medium">{u.name}</td>
                 <td className="p-3">{u.email}</td>
                 <td className="p-3">
@@ -50,7 +50,7 @@ export default function AdminUsers() {
                     value={u.role}
                     disabled={u.id === me?.id}
                     onChange={(e) => changeRole(u.id, e.target.value as Role)}
-                    className="rounded-lg border border-forest/20 px-2 py-1"
+                    className="rounded-lg border border-line bg-surface-2 px-2 py-1 text-ink"
                   >
                     <option value="user">user</option>
                     <option value="admin">admin</option>

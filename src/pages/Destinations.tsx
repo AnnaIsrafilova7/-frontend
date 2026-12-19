@@ -16,17 +16,17 @@ export default function Destinations() {
   );
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
-      <h1 className="font-serif text-4xl font-semibold">{t("dest.title")}</h1>
-      <p className="mt-2 text-forest/70">{t("dest.subtitle")}</p>
+    <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
+      <h1 className="text-4xl font-semibold tracking-tight">{t("dest.title")}</h1>
+      <p className="mt-2 text-muted">{t("dest.subtitle")}</p>
       <input
         value={search}
         onChange={(e) => setSearch(e.target.value)}
         placeholder={t("dest.search")}
         className={`${inputClass} mt-6 max-w-sm`}
       />
-      {isLoading && <p className="mt-6 text-sm text-forest/60">{t("common.loading")}</p>}
-      {!isLoading && list.length === 0 && <p className="mt-6 text-sm text-forest/60">{t("dest.empty")}</p>}
+      {isLoading && <p className="mt-6 text-sm text-muted">{t("common.loading")}</p>}
+      {!isLoading && list.length === 0 && <p className="mt-6 text-sm text-muted">{t("dest.empty")}</p>}
       <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
         {list.map((d) => (
           <DestinationCard key={d.id} {...d} liked={isLiked(d.id)} onToggle={() => toggle(d.id)} />

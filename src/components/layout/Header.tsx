@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
-import { Heart, Menu, X } from "lucide-react";
+import { Heart, Leaf, Menu, X } from "lucide-react";
 import { useAppDispatch, useAppSelector } from "@/app/hooks";
 import { baseApi } from "@/api/baseApi";
 import { logout } from "@/features/auth/authSlice";
@@ -32,20 +32,28 @@ export default function Header() {
   };
 
   return (
-    <header className={`inset-x-0 top-0 z-50 text-white ${isHome ? "absolute" : "relative bg-forest"}`}>
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6">
-        <Link to="/" className="font-serif text-xl leading-tight">
-          Explore <br /> Sheki
+    <header
+      className={`inset-x-0 top-0 z-50 text-ink ${
+        isHome ? "absolute" : "relative border-b border-line bg-base"
+      }`}
+    >
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-5 sm:px-6">
+        <Link to="/" className="flex items-center gap-2.5">
+          <Leaf size={26} className="text-accent" />
+          <span className="leading-tight">
+            <span className="block text-base font-semibold tracking-wide">Explore Sheki</span>
+            <span className="block text-[11px] text-muted">Azerbaijan</span>
+          </span>
         </Link>
 
-        <nav className="hidden items-center gap-1 lg:flex">
+        <nav className="hidden items-center gap-7 text-sm lg:flex">
           {links.map((l) => (
             <NavLink
               key={l.to}
               to={l.to}
               end
               className={({ isActive }) =>
-                `rounded-full px-4 py-2 text-sm transition ${isActive ? "bg-white/20" : "hover:bg-white/10"}`
+                `transition ${isActive ? "text-accent" : "text-ink/80 hover:text-ink"}`
               }
             >
               {t(l.label)}
@@ -56,22 +64,28 @@ export default function Header() {
         <div className="flex items-center gap-3 text-sm">
           <LanguageSwitcher />
           {user ? (
-            <div className="hidden items-center gap-1 sm:flex">
-              <Link to="/favorites" aria-label={t("auth.favorites")} className="rounded-full p-2 hover:bg-white/10">
+            <div className="hidden items-center gap-3 sm:flex">
+              <Link to="/favorites" aria-label={t("auth.favorites")} className="text-ink/80 hover:text-accent">
                 <Heart size={20} />
               </Link>
               {user.role === "admin" && (
-                <Link to="/admin" className="rounded-full px-3 py-2 hover:bg-white/10">{t("auth.admin")}</Link>
+                <Link to="/admin" className="text-ink/80 hover:text-ink">{t("auth.admin")}</Link>
               )}
-              <span className="px-2 text-white/80">{user.name}</span>
-              <button onClick={handleLogout} className="rounded-full bg-sand px-4 py-2 font-semibold text-forest">
+              <span className="text-muted">{user.name}</span>
+              <button
+                onClick={handleLogout}
+                className="rounded-full border border-white/25 px-4 py-2 font-medium hover:bg-white/10"
+              >
                 {t("auth.logout")}
               </button>
             </div>
           ) : (
-            <div className="hidden items-center gap-1 sm:flex">
-              <Link to="/login" className="px-4 py-2">{t("auth.login")}</Link>
-              <Link to="/register" className="rounded-full bg-sand px-5 py-2 font-semibold text-forest">
+            <div className="hidden items-center gap-3 sm:flex">
+              <Link to="/login" className="text-ink/80 hover:text-ink">{t("auth.login")}</Link>
+              <Link
+                to="/register"
+                className="rounded-full bg-accent px-5 py-2.5 font-semibold text-onaccent transition hover:bg-accent-dark"
+              >
                 {t("auth.register")}
               </Link>
             </div>
@@ -83,9 +97,9 @@ export default function Header() {
       </div>
 
       {open && (
-        <nav className="flex flex-col gap-1 bg-forest-dark px-4 pb-4 lg:hidden">
+        <nav className="flex flex-col gap-1 border-t border-line bg-base px-4 pb-4 lg:hidden">
           {links.map((l) => (
-            <Link key={l.to} to={l.to} onClick={() => setOpen(false)} className="rounded-lg px-3 py-3 hover:bg-white/10">
+            <Link key={l.to} to={l.to} onClick={() => setOpen(false)} className="rounded-lg px-3 py-3 hover:bg-surface">
               {t(l.label)}
             </Link>
           ))}
@@ -95,14 +109,18 @@ export default function Header() {
               {user.role === "admin" && (
                 <Link to="/admin" onClick={() => setOpen(false)} className="px-3 py-3">{t("auth.adminPanel")}</Link>
               )}
-              <button onClick={handleLogout} className="mt-2 rounded-full bg-sand px-5 py-3 font-semibold text-forest">
+              <button onClick={handleLogout} className="mt-2 rounded-full bg-accent px-5 py-3 font-semibold text-onaccent">
                 {t("auth.logout")} ({user.name})
               </button>
             </>
           ) : (
             <>
               <Link to="/login" onClick={() => setOpen(false)} className="px-3 py-3">{t("auth.login")}</Link>
-              <Link to="/register" onClick={() => setOpen(false)} className="rounded-full bg-sand px-5 py-3 text-center font-semibold text-forest">
+              <Link
+                to="/register"
+                onClick={() => setOpen(false)}
+                className="rounded-full bg-accent px-5 py-3 text-center font-semibold text-onaccent"
+              >
                 {t("auth.register")}
               </Link>
             </>
