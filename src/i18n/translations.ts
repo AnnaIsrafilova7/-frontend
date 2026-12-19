@@ -16,7 +16,7 @@ const en = {
   "auth.adminPanel": "Admin panel",
 
   "common.loading": "Loading...",
-  "footer.rights": "© 2026 Explore Sheki. All rights reserved.",
+"footer.rights": "© 2026 Explore Sheki. Graduation project by Anna Israfilova.",
 
   "hero.subtitle": "Discover the beauty of Azerbaijan",
   "hero.cta": "Explore Destinations",
@@ -132,7 +132,7 @@ const az: Record<TKey, string> = {
   "auth.adminPanel": "Admin panel",
 
   "common.loading": "Yüklənir...",
-  "footer.rights": "© 2026 Explore Sheki. Bütün hüquqlar qorunur.",
+  "footer.rights": "© 2026 Explore Sheki. Anna İsrafilova tərəfindən hazırlanmış diplom işi.",
 
   "hero.subtitle": "Azərbaycanın gözəlliyini kəşf edin",
   "hero.cta": "Məkanlara bax",
